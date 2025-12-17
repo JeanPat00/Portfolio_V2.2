@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import "./About.css";
+import "./about.css";
 
 // About.jsx
 // 关于我（原 Hero 区块）+ 证书展示

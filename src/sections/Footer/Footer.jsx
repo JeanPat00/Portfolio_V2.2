@@ -1,5 +1,5 @@
 import React from "react";
-import "./Footer.css";
+import "./footer.css";
 
 // sections/Footer/Footer.jsx
 // 页脚

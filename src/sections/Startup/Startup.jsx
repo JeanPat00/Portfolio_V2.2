@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Startup.css";
+import "./startup.css";
 
 /**
  * Startup / Landing screen
