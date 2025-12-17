@@ -1,0 +1,557 @@
+/* Project links (GitHub, Demo) */
+.project-links {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.project-link-btn {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+.project-link-btn:hover {
+  background: #eff6ff;
+  border-color: #9ca3af;
+}
+
+/* Code block */
+.code-block {
+  background: #0f172a;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #1f2937;
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Courier New",
+      monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  color: #e5e7eb;
+}
+
+/* === Frame & Form style project sections (full-bleed, full-height) === */
+
+.ff-projects-section {
+  padding: 0;
+}
+
+.ff-projects-section .container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.ff-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--ff-border);
+  margin: 0;
+}
+
+.ff-projects-header {
+  padding: 2.5rem 6vw 1rem;
+}
+
+.ff-projects-header h2 {
+  font-size: 1.4rem;
+  margin: 0 0 0.35rem;
+}
+
+.ff-projects-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each project occupies a full-height, full-width block */
+.ff-project-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6rem 6vw 4rem;
+  cursor: pointer;
+  border-top: 1px solid var(--ff-border);
+  background: #ffffff;
+  transition: background 0.2s ease-out;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 4rem;
+}
+
+.ff-project-section:hover {
+  background: #f9fafb;
+}
+
+/* Top horizontal gallery (ProjectCard marquee strip) */
+.ff-project-gallery {
+  position: relative;
+}
+
+.ff-project-gallery-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scroll-behavior: auto;
+  cursor: grab;
+  scrollbar-width: none; /* Firefox */
+}
+
+.ff-project-gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ff-project-gallery-strip:active {
+  cursor: grabbing;
+}
+
+.ff-project-gallery-strip::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+
+body[data-theme="dark"] .ff-project-gallery-strip::-webkit-scrollbar-thumb {
+  background: rgba(229, 231, 235, 0.18);
+}
+
+.ff-project-image-frame {
+  margin: 0;
+  height: clamp(220px, 40vh, 360px);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  flex: 0 0 260px;
+}
+
+.ff-project-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bottom meta area */
+.ff-project-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 2.5rem;
+  margin-top: 1.75rem;
+}
+
+.ff-project-meta-left {
+  max-width: 30%;
+}
+
+.ff-project-meta-right {
+  flex: 1;
+}
+
+.ff-project-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  margin: 0 0 0.4rem;
+}
+
+.ff-project-title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.ff-project-title-sub {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+.ff-project-tag,
+.ff-project-period {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0.35rem 0;
+}
+
+.ff-project-summary {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 0 0 1.25rem;
+}
+
+/* CTA button */
+.ff-project-cta {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #111827;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+.ff-project-cta:hover {
+  background: #eff6ff;
+  border-color: #9ca3af;
+}
+
+/* Projects 响应式 */
+@media (max-width: 900px) {
+  .ff-project-meta {
+      flex-direction: column;
+  }
+
+  .ff-project-meta-left {
+      max-width: 100%;
+  }
+
+  .ff-project-section {
+      min-height: auto;
+      padding-inline: 6vw;
+  }
+}
+
+/* === Frame & Form style project detail page === */
+
+.ff-detail-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.ff-detail-section .container {
+  padding-left: 6vw;
+  padding-right: 6vw;
+}
+
+.ff-detail-back {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  font-size: 0.9rem;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+}
+
+.ff-detail-back:hover {
+  color: #111827;
+  text-decoration: underline;
+}
+
+.ff-detail-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.ff-detail-hero-main {
+  max-width: 60%;
+}
+
+.ff-detail-title {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  margin: 0.3rem 0 0.6rem;
+  line-height: 1.25;
+}
+
+.ff-detail-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.ff-detail-hero-meta {
+  max-width: 32%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.ff-detail-meta-block h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+}
+
+.ff-detail-meta-block p {
+  margin: 0.1rem 0;
+}
+
+/* 通用小标题样式（Summary / Tech / Highlights / Images 等） */
+.ff-detail-section-title {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  margin: 2rem 0 0.75rem;
+}
+
+/* 主体文本区域 */
+.ff-detail-body {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.ff-detail-body-main {
+  flex: 1;
+}
+
+.ff-detail-description {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.ff-detail-highlights ul {
+  padding-left: 1.2rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* 画廊 */
+.ff-detail-gallery {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.75rem;
+  margin-top: 1rem;
+}
+
+.ff-detail-gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ff-detail-image-frame {
+  margin: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.ff-detail-image-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.ff-detail-image-caption {
+  font-size: 0.8rem;
+  color: #6b7280;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+/* 横向图片条 */
+.ff-detail-strip-wrapper {
+  position: relative;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 1rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.ff-detail-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.4rem 2.2rem 0.4rem 2.2rem; /* 给左右箭头留空间 */
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.ff-detail-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ff-detail-strip::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+
+/* 左右箭头按钮 */
+.ff-detail-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #111827;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: background 0.15s ease-out, border-color 0.15s ease-out,
+      transform 0.15s ease-out;
+}
+
+.ff-detail-arrow-left {
+  left: 8px;
+}
+
+.ff-detail-arrow-right {
+  right: 8px;
+}
+
+.ff-detail-arrow:hover {
+  background: #eff6ff;
+  border-color: #9ca3af;
+  transform: translateY(-50%) scale(1.02);
+}
+
+/* 在横向 strip 中，图片卡片固定宽度 */
+.ff-detail-strip .ff-detail-image-frame {
+  min-width: 230px;
+  max-width: 260px;
+}
+
+.ff-detail-links {
+  margin-top: 2.5rem;
+}
+
+/* Projects Detail */
+@media (max-width: 900px) {
+  .ff-detail-hero {
+      flex-direction: column;
+  }
+
+  .ff-detail-hero-main {
+      max-width: 100%;
+  }
+
+  .ff-detail-hero-meta {
+      max-width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1rem;
+  }
+
+  .ff-detail-body {
+      flex-direction: column;
+  }
+}
+
+/* === Projects 区 dark mode === */
+
+/* 背景 */
+body[data-theme="dark"] .ff-project-section,
+body[data-theme="dark"] .ff-detail-section {
+  background: #020617;
+}
+
+/* 卡片/块 */
+body[data-theme="dark"] .ff-project-section,
+body[data-theme="dark"] .ff-detail-section {
+  background: #020617;
+  border-color: #1f2937;
+}
+
+/* 文本颜色 */
+body[data-theme="dark"] .ff-project-summary,
+body[data-theme="dark"] .ff-detail-description,
+body[data-theme="dark"] .section-desc {
+  color: #e5e7eb;
+}
+
+/* 次要文字 */
+body[data-theme="dark"] .ff-project-title-sub,
+body[data-theme="dark"] .ff-project-tag,
+body[data-theme="dark"] .ff-project-period,
+body[data-theme="dark"] .ff-detail-subtitle,
+body[data-theme="dark"] .ff-detail-image-caption {
+  color: #9ca3af;
+}
+
+/* Theme tokens for Projects */
+:root {
+  --ff-border: #e5e7eb;
+  --ff-surface: #ffffff;
+  --ff-surface-alt: #f9fafb;
+  --ff-muted: #6b7280;
+  --ff-text: #111827;
+}
+
+body[data-theme="dark"] {
+  --ff-border: #1f2937;
+  --ff-surface: #020617;
+  --ff-surface-alt: #0b1220;
+  --ff-muted: #9ca3af;
+  --ff-text: #e5e7eb;
+}
+
+/* Apply tokens */
+.ff-project-section {
+  background: var(--ff-surface);
+}
+
+.ff-project-section:hover {
+  background: var(--ff-surface-alt);
+}
+
+.ff-project-title-sub,
+.ff-project-tag,
+.ff-project-period,
+.ff-detail-subtitle,
+.ff-detail-image-caption {
+  color: var(--ff-muted);
+}
+
+/* Detail separators / wrappers in dark mode */
+.ff-detail-gallery {
+  border-top: 1px solid var(--ff-border);
+}
+
+.ff-detail-strip-wrapper {
+  background: var(--ff-surface-alt);
+  border: 1px solid var(--ff-border);
+}
+
+.ff-detail-image-frame {
+  background: var(--ff-surface);
+  border: 1px solid var(--ff-border);
+}
+
+/* Arrows & buttons should remain visible in dark mode */
+body[data-theme="dark"] .ff-detail-arrow,
+body[data-theme="dark"] .ff-project-cta,
+body[data-theme="dark"] .project-link-btn {
+  background: #0b1220;
+  border-color: var(--ff-border);
+  color: var(--ff-text);
+}
+
+body[data-theme="dark"] .ff-detail-arrow:hover,
+body[data-theme="dark"] .ff-project-cta:hover,
+body[data-theme="dark"] .project-link-btn:hover {
+  background: #111827;
+  border-color: #334155;
+}
+
+/* Ensure code block stays readable on light background */
+body[data-theme="light"] .code-block {
+  border-color: #0b1220;
+}

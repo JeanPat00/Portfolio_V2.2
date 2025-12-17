@@ -1,0 +1,278 @@
+/* About 区块占满一屏，并参与 scroll-snap */
+#about.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 4rem;
+}
+
+/* Hero (bright, full-width, big type) */
+.hero {
+  padding: 5rem 0 4rem;
+  min-height: 100vh;              /* 首屏占满一页 */
+  display: flex;
+  align-items: center;             /* 垂直居中内容 */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 4rem;         /* 考虑到 sticky header 的高度 */
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.hero h2 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+
+.hero-text {
+  margin: 0 0 0.75rem;
+  color: #4b5563;
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.hero-highlight {
+  border-radius: 1.2rem;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.hero-highlight p {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+
+.hero-highlight ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-highlight li {
+  font-size: 0.9rem;
+  color: #4b5563;
+  padding-left: 1rem;
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.hero-highlight li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #2563eb;
+}
+
+/* Hero 响应式 */
+@media (max-width: 900px) {
+  .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* === Certificates strip (hero sub-section) === */
+
+.cert-section {
+  margin-top: 1.5rem;
+}
+
+/* 顶部折叠按钮：白色胶囊，左右文字 */
+
+.cert-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #111827;
+  transition: background 0.15s ease-out, border-color 0.15s ease-out,
+      box-shadow 0.15s ease-out;
+}
+
+.cert-toggle:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.cert-toggle-text {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+/* 横向滚动条容器 + 浅色底框 */
+
+.cert-strip-wrapper {
+  position: relative;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 1rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+/* 横向滚动的卡片条 */
+
+.cert-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.4rem 2.2rem 0.4rem 2.2rem;
+  /* 给左右箭头留空间 */
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.cert-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cert-strip::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+
+/* 左右箭头按钮：小圆形悬浮按钮 */
+
+.cert-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #111827;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: background 0.15s ease-out, border-color 0.15s ease-out,
+      transform 0.15s ease-out;
+}
+
+.cert-arrow-left {
+  left: 8px;
+}
+
+.cert-arrow-right {
+  right: 8px;
+}
+
+.cert-arrow:hover {
+  background: #eff6ff;
+  border-color: #9ca3af;
+  transform: translateY(-50%) scale(1.02);
+}
+
+/* 证书卡片：白色小卡片 + 阴影 */
+
+.cert-card {
+  min-width: 230px;
+  max-width: 260px;
+  border-radius: 0.9rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+  background: #e5e7eb;
+}
+
+.cert-card figcaption {
+  padding: 0.6rem 0.85rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.cert-card figcaption strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: #111827;
+}
+
+/* 小屏优化：略缩小卡片宽度与图片高度 */
+
+@media (max-width: 600px) {
+  .cert-strip {
+      padding-inline: 2.1rem;
+  }
+
+  .cert-card {
+      min-width: 200px;
+      max-width: 220px;
+  }
+
+  .cert-card img {
+      height: 120px;
+  }
+}
+
+/* === About 区 dark mode === */
+
+/* 背景 */
+body[data-theme="dark"] .hero,
+body[data-theme="dark"] #about.section {
+  background: #020617;
+}
+
+/* 卡片 */
+body[data-theme="dark"] .hero-highlight {
+  background: #020617;
+  border-color: #1f2937;
+}
+
+body[data-theme="dark"] .cert-strip-wrapper,
+body[data-theme="dark"] .cert-card {
+  background: #020617;
+  border-color: #1f2937;
+}
+
+/* 文本颜色 */
+body[data-theme="dark"] .hero-text,
+body[data-theme="dark"] .cert-card figcaption {
+  color: #e5e7eb;
+}
+
+/* Hero highlight text in dark mode */
+body[data-theme="dark"] .hero-highlight p,
+body[data-theme="dark"] .hero-highlight li {
+  color: #e5e7eb;
+}
+
+body[data-theme="dark"] .hero-highlight li::before {
+  color: #60a5fa; /* softer blue for dark background */
+}
+
+/* 次要文字 */
+body[data-theme="dark"] .cert-toggle-text {
+  color: #9ca3af;
+}

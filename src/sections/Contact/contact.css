@@ -1,0 +1,36 @@
+/* Contact 区块占满一屏，并参与 scroll-snap */
+#contact.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: 4rem;
+}
+
+/* Contact */
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+}
+
+.contact-list li {
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.contact-list a {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+/* Contact dark mode */
+body[data-theme="dark"] #contact.section {
+    background: #020617;
+}
+
+/* Contact links in dark mode */
+body[data-theme="dark"] .contact-list a {
+    color: #93c5fd;
+}

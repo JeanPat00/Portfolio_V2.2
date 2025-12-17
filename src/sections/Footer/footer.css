@@ -1,0 +1,13 @@
+/* Footer */
+.site-footer {
+    border-top: 1px solid #e5e7eb;
+    padding: 1.25rem 6vw 1.5rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* Footer dark mode（次要文字） */
+body[data-theme="dark"] .site-footer {
+    color: #9ca3af;
+}

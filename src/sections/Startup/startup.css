@@ -1,0 +1,173 @@
+/* Startup / Landing screen (full viewport) */
+.startup {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 6vh 6vw;
+  background: #f8fafc;
+  color: #0f172a;
+  overflow: hidden;
+
+  /* fade-in on mount */
+  animation: startupFadeIn 520ms ease-out both;
+}
+
+/* Dark theme */
+body[data-theme="dark"] .startup {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Inner layout */
+.startup-inner {
+  width: min(980px, 100%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* Logo */
+.startup-logo {
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+body[data-theme="dark"] .startup-logo {
+  border-color: rgba(229, 231, 235, 0.18);
+  background: rgba(2, 6, 23, 0.55);
+}
+
+/* Title */
+.startup-title {
+  margin: 0;
+  line-height: 1.05;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 650;
+}
+
+.startup-title-accent {
+  display: inline-block;
+  opacity: 0.9;
+}
+
+/* Description */
+.startup-desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* Actions */
+.startup-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.startup-enter-btn {
+  appearance: none;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  color: #0f172a;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.startup-enter-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+.startup-enter-btn:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+body[data-theme="dark"] .startup-enter-btn {
+  background: #0b1220;
+  color: #e5e7eb;
+  border-color: rgba(229, 231, 235, 0.18);
+}
+
+body[data-theme="dark"] .startup-enter-btn:hover {
+  border-color: rgba(229, 231, 235, 0.28);
+  background: #111827;
+}
+
+/* Hint arrow */
+.startup-hint {
+  margin-top: 18px;
+  opacity: 0.55;
+  font-size: 18px;
+  animation: startupHintFloat 1.35s ease-in-out infinite;
+}
+
+/* Fade-out modifier */
+.startup.startup--leaving {
+  animation: startupFadeOut 360ms ease-in both;
+}
+
+/* Keyframes */
+@keyframes startupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+    filter: blur(0px);
+  }
+}
+
+@keyframes startupFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0px);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes startupHintFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .startup {
+    animation: none;
+  }
+  .startup-hint {
+    animation: none;
+  }
+  .startup.startup--leaving {
+    animation: none;
+  }
+}

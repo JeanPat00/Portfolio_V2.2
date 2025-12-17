@@ -1,0 +1,16 @@
+/* App-level helpers (global resets live in index.css) */
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+/* 通用工具类 */
+.hidden {
+  display: none;
+}
